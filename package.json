@@ -1,0 +1,13 @@
+{
+  "name": "vizo-shades",
+  "version": "1.0.0",
+  "description": "Vizo Shades - glasses e-commerce site",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "seed": "node server/seed.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

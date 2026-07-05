@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Item Shop — Vizo Shades</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+    <a href="index.html" class="nav-logo">
+        <span class="logo-mark">V</span>
+        <h2 class="logo-text">vizo<span>shades</span></h2>
+    </a>
+    <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="shop.html" class="nav-link active">Item Shop</a></li>
+        <li class="nav-item"><a href="promotion.html" class="nav-link">Promotion</a></li>
+    </ul>
+    <div class="nav-actions">
+        <a href="#" class="cart-link">🛒<span class="cart-count">0</span></a>
+        <button class="nav-toggle">☰</button>
+    </div>
+</nav>
+</header>
+
+<section class="hero" style="padding: 3rem 0;">
+    <div class="container">
+        <div class="hero-content" style="max-width:700px;">
+            <span class="hero-eyebrow">Item Shop</span>
+            <h1 style="font-size:var(--font-size-xl);">Every pair, priced in <span>Dirhams</span></h1>
+            <p>Browse the full Vizo Shades catalog and find your next favorite frame.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="shop-toolbar">
+            <div class="filter-pills" id="filterPills">
+                <button class="filter-pill active" data-category="all">All</button>
+                <button class="filter-pill" data-category="Sunglasses">Sunglasses</button>
+                <button class="filter-pill" data-category="Eyewear">Eyewear</button>
+                <button class="filter-pill" data-category="Kids">Kids</button>
+            </div>
+        </div>
+        <div class="product-grid" id="shopGrid"></div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-grid">
+        <div>
+            <h2 class="logo-text" style="color:var(--white-color);">vizo<span style="color:var(--secondary-color);">shades</span></h2>
+            <p style="margin-top:0.8rem; max-width:280px; font-size:var(--font-size-s);">Eyewear designed for bold personalities. Prices shown in Moroccan Dirham (MAD).</p>
+        </div>
+        <div>
+            <h4>Shop</h4>
+            <ul>
+                <li><a href="shop.html">Item Shop</a></li>
+                <li><a href="promotion.html">Promotions</a></li>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <ul>
+                <li>Casablanca, Morocco</li>
+                <li>hello@vizoshades.ma</li>
+                <li>+212 6 00 00 00 00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Vizo Shades. All rights reserved.</div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+        <div class="cart-total-row"><span>Total</span><span id="cartTotal">0 MAD</span></div>
+        <button class="btn btn-primary checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script>
+let allProducts = [];
+
+function renderGrid(category) {
+    const filtered = category === 'all' ? allProducts : allProducts.filter(p => p.category === category);
+    document.getElementById('shopGrid').innerHTML = filtered.map(productCardHTML).join('');
+}
+
+fetchProducts().then(products => {
+    allProducts = products;
+    renderGrid('all');
+});
+
+document.getElementById('filterPills').addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-pill');
+    if (!btn) return;
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid(btn.dataset.category);
+});
+</script>
+</body>
+</html>

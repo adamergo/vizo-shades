@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vizo Shades — See the World in Style</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+    <a href="index.html" class="nav-logo">
+        <span class="logo-mark">V</span>
+        <h2 class="logo-text">vizo<span>shades</span></h2>
+    </a>
+    <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+        <li class="nav-item"><a href="shop.html" class="nav-link">Item Shop</a></li>
+        <li class="nav-item"><a href="promotion.html" class="nav-link">Promotion</a></li>
+    </ul>
+    <div class="nav-actions">
+        <a href="#" class="cart-link">🛒<span class="cart-count">0</span></a>
+        <button class="nav-toggle">☰</button>
+    </div>
+</nav>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-eyebrow">New Collection · Prices in MAD</span>
+            <h1>See the world in <span>style</span> with Vizo Shades</h1>
+            <p>Bold sunglasses and everyday eyewear designed in blue and pink, made for Morocco's sunniest days. Free delivery across the Kingdom.</p>
+            <div class="hero-actions">
+                <a href="shop.html" class="btn btn-primary">Shop the Collection</a>
+                <a href="promotion.html" class="btn btn-outline">View Promotions</a>
+            </div>
+            <div class="hero-stats">
+                <div><strong>12K+</strong><span>Happy Customers</span></div>
+                <div><strong>50+</strong><span>Frame Styles</span></div>
+                <div><strong>4.9★</strong><span>Average Rating</span></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <svg class="hero-glasses" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#2454ff"/>
+                        <stop offset="100%" stop-color="#ff5fa2"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="120" cy="110" r="78" fill="url(#lensGrad)" opacity="0.9"/>
+                <circle cx="300" cy="110" r="78" fill="url(#lensGrad)" opacity="0.9"/>
+                <rect x="185" y="98" width="50" height="14" rx="7" fill="#e7ebff"/>
+                <path d="M42 100 C20 90, 10 100, 8 118" stroke="#e7ebff" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <path d="M378 100 C400 90, 410 100, 412 118" stroke="#e7ebff" stroke-width="10" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="hero-eyebrow">Featured</span>
+            <h2>Best-selling frames this season</h2>
+            <p>A quick look at the styles our customers keep coming back for.</p>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="promo-banner">
+            <h2>Summer Flash Sale — up to 30% off</h2>
+            <p>Use code <strong>SUN30</strong> on polarized aviators before it's gone.</p>
+            <a href="promotion.html" class="btn btn-outline" style="margin-top:1.2rem;">See all promotions</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-grid">
+        <div>
+            <h2 class="logo-text" style="color:var(--white-color);">vizo<span style="color:var(--secondary-color);">shades</span></h2>
+            <p style="margin-top:0.8rem; max-width:280px; font-size:var(--font-size-s);">Eyewear designed for bold personalities. Prices shown in Moroccan Dirham (MAD).</p>
+        </div>
+        <div>
+            <h4>Shop</h4>
+            <ul>
+                <li><a href="shop.html">Item Shop</a></li>
+                <li><a href="promotion.html">Promotions</a></li>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <ul>
+                <li>Casablanca, Morocco</li>
+                <li>hello@vizoshades.ma</li>
+                <li>+212 6 00 00 00 00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Vizo Shades. All rights reserved.</div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+        <div class="cart-total-row"><span>Total</span><span id="cartTotal">0 MAD</span></div>
+        <button class="btn btn-primary checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script>
+fetchProducts().then(products => {
+    const badged = products.filter(p => p.badge);
+    const rest = products.filter(p => !p.badge);
+    const featured = badged.concat(rest).slice(0, 4);
+    document.getElementById('featuredGrid').innerHTML = featured.map(productCardHTML).join('');
+});
+</script>
+</body>
+</html>
