@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Vizo Shades</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body { background: var(--light-bg-color); }
+
+    .admin-bar {
+        background: var(--dark-color);
+        color: var(--white-color);
+        padding: 1rem 0;
+    }
+
+    .admin-bar .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .admin-main {
+        max-width: var(--site-max-width);
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .login-wrap {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        background: var(--white-color);
+        border-radius: var(--border-radius-l);
+        box-shadow: 0 4px 20px -8px rgba(18, 18, 43, 0.12);
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 360px;
+        text-align: center;
+    }
+
+    .login-card h1 {
+        font-size: var(--font-size-l);
+        margin-bottom: 0.4rem;
+    }
+
+    .login-card p {
+        color: var(--text-muted);
+        font-size: var(--font-size-s);
+        margin-bottom: 1.5rem;
+    }
+
+    .field {
+        text-align: left;
+        margin-bottom: 1rem;
+    }
+
+    .field label {
+        display: block;
+        font-size: var(--font-size-s);
+        font-weight: var(--font-weight-medium);
+        margin-bottom: 0.4rem;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+        width: 100%;
+        padding: 0.65rem 0.9rem;
+        border-radius: var(--border-radius-s);
+        border: 1px solid var(--medium-gray-color);
+        font-size: var(--font-size-n);
+        background: var(--white-color);
+    }
+
+    .field textarea {
+        resize: vertical;
+        min-height: 60px;
+    }
+
+    .error-text {
+        color: var(--secondary-color);
+        font-size: var(--font-size-s);
+        min-height: 1.2em;
+        margin-bottom: 0.6rem;
+    }
+
+    .admin-card {
+        background: var(--white-color);
+        border-radius: var(--border-radius-l);
+        box-shadow: 0 4px 20px -8px rgba(18, 18, 43, 0.08);
+        padding: 1.8rem;
+        margin-bottom: 2rem;
+    }
+
+    .admin-card h2 {
+        font-size: var(--font-size-l);
+        margin-bottom: 1.2rem;
+    }
+
+    .admin-table-wrap {
+        overflow-x: auto;
+    }
+
+    table.admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--font-size-s);
+    }
+
+    table.admin-table th,
+    table.admin-table td {
+        text-align: left;
+        padding: 0.7rem 0.8rem;
+        border-bottom: 1px solid #eef0fa;
+        white-space: nowrap;
+    }
+
+    table.admin-table th {
+        color: var(--text-muted);
+        font-weight: var(--font-weight-semi-bold);
+    }
+
+    .row-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .row-actions button {
+        padding: 0.4rem 0.8rem;
+        border-radius: var(--border-radius-s);
+        font-size: 0.78rem;
+        font-weight: var(--font-weight-semi-bold);
+    }
+
+    .btn-edit { background: var(--light-bg-color); color: var(--primary-color); }
+    .btn-delete { background: var(--secondary-light); color: var(--secondary-color); }
+    .btn-save { background: var(--primary-color); color: var(--white-color); }
+
+    .product-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.4rem;
+        align-items: end;
+    }
+
+    .product-form .field { margin-bottom: 0; }
+
+    .empty-state {
+        color: var(--text-muted);
+        font-size: var(--font-size-s);
+        padding: 1.5rem 0;
+        text-align: center;
+    }
+
+    .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login-wrap">
+    <form class="login-card" id="loginForm">
+        <div class="nav-logo" style="justify-content:center; margin-bottom:1.2rem;">
+            <span class="logo-mark">V</span>
+            <h2 class="logo-text" style="color:var(--dark-color);">vizo<span>shades</span></h2>
+        </div>
+        <h1>Admin Login</h1>
+        <p>Sign in to manage products and view orders.</p>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autofocus>
+        </div>
+        <div class="error-text" id="loginError"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Sign In</button>
+    </form>
+</div>
+
+<div id="dashboardView" class="hidden">
+    <div class="admin-bar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-mark">V</span>
+                <h2 class="logo-text">vizo<span>shades</span></h2>
+            </a>
+            <div style="display:flex; align-items:center; gap:1.2rem;">
+                <a href="index.html" class="nav-link" style="color:var(--medium-gray-color);">View Store</a>
+                <button class="btn btn-outline" id="logoutBtn" style="padding:0.5rem 1.1rem;">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="admin-main">
+        <div class="admin-card">
+            <h2>Orders</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Contact</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody"></tbody>
+                </table>
+                <div class="empty-state hidden" id="ordersEmpty">No orders yet.</div>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h2>Products</h2>
+            <form class="product-form" id="productForm">
+                <div class="field">
+                    <label>Name</label>
+                    <input type="text" id="p-name" required>
+                </div>
+                <div class="field">
+                    <label>Category</label>
+                    <input type="text" id="p-category" required>
+                </div>
+                <div class="field">
+                    <label>Price (MAD)</label>
+                    <input type="number" id="p-price" min="0" step="0.01" required>
+                </div>
+                <div class="field">
+                    <label>Original Price</label>
+                    <input type="number" id="p-original" min="0" step="0.01">
+                </div>
+                <div class="field">
+                    <label>Badge</label>
+                    <input type="text" id="p-badge" placeholder="e.g. New">
+                </div>
+                <div class="field">
+                    <label>Accent</label>
+                    <select id="p-accent">
+                        <option value="blue">Blue</option>
+                        <option value="pink">Pink</option>
+                    </select>
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label>Description</label>
+                    <textarea id="p-description"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Product</button>
+            </form>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Original</th>
+                            <th>Badge</th>
+                            <th>In Stock</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+const loginView = document.getElementById('loginView');
+const dashboardView = document.getElementById('dashboardView');
+
+function formatMAD(amount) {
+    return `${Number(amount).toLocaleString('en-US')} MAD`;
+}
+
+async function api(path, options = {}) {
+    const res = await fetch(path, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options
+    });
+    if (res.status === 401) {
+        showLogin();
+        throw new Error('Unauthorized');
+    }
+    return res;
+}
+
+function showLogin() {
+    loginView.classList.remove('hidden');
+    dashboardView.classList.add('hidden');
+}
+
+function showDashboard() {
+    loginView.classList.add('hidden');
+    dashboardView.classList.remove('hidden');
+    loadOrders();
+    loadProducts();
+}
+
+async function loadOrders() {
+    const res = await api('/api/admin/orders');
+    const orders = await res.json();
+    const body = document.getElementById('ordersBody');
+    const empty = document.getElementById('ordersEmpty');
+
+    if (orders.length === 0) {
+        body.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+    }
+    empty.classList.add('hidden');
+
+    body.innerHTML = orders.map(o => {
+        const items = JSON.parse(o.items_json).map(i => `${i.name} ×${i.qty}`).join(', ');
+        return `
+            <tr>
+                <td>#${o.id}</td>
+                <td>${new Date(o.created_at).toLocaleString()}</td>
+                <td>${o.customer_name || '—'}</td>
+                <td>${o.customer_email || o.customer_phone || '—'}</td>
+                <td>${items}</td>
+                <td>${formatMAD(o.total_mad)}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+async function loadProducts() {
+    const res = await api('/api/products');
+    const products = await res.json();
+    const body = document.getElementById('productsBody');
+
+    body.innerHTML = products.map(p => `
+        <tr data-id="${p.id}">
+            <td>${p.name}</td>
+            <td>${p.category}</td>
+            <td>${formatMAD(p.price_mad)}</td>
+            <td>${p.original_price_mad ? formatMAD(p.original_price_mad) : '—'}</td>
+            <td>${p.badge || '—'}</td>
+            <td>${p.in_stock ? 'Yes' : 'No'}</td>
+            <td>
+                <div class="row-actions">
+                    <button class="btn-toggle-stock" data-in-stock="${p.in_stock}">${p.in_stock ? 'Mark Out' : 'Mark In'}</button>
+                    <button class="btn-delete">Delete</button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const password = document.getElementById('password').value;
+    const errorEl = document.getElementById('loginError');
+    errorEl.textContent = '';
+
+    const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+    });
+
+    if (!res.ok) {
+        errorEl.textContent = 'Incorrect password.';
+        return;
+    }
+    showDashboard();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    showLogin();
+});
+
+document.getElementById('productForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = {
+        name: document.getElementById('p-name').value,
+        category: document.getElementById('p-category').value,
+        price_mad: Number(document.getElementById('p-price').value),
+        original_price_mad: document.getElementById('p-original').value ? Number(document.getElementById('p-original').value) : null,
+        badge: document.getElementById('p-badge').value || null,
+        accent: document.getElementById('p-accent').value,
+        description: document.getElementById('p-description').value || null
+    };
+
+    const res = await api('/api/admin/products', {
+        method: 'POST',
+        body: JSON.stringify(body)
+    });
+
+    if (res.ok) {
+        e.target.reset();
+        loadProducts();
+    }
+});
+
+document.getElementById('productsBody').addEventListener('click', async (e) => {
+    const row = e.target.closest('tr');
+    if (!row) return;
+    const id = row.dataset.id;
+
+    if (e.target.classList.contains('btn-delete')) {
+        if (!confirm('Delete this product?')) return;
+        await api(`/api/admin/products/${id}`, { method: 'DELETE' });
+        loadProducts();
+    }
+
+    if (e.target.classList.contains('btn-toggle-stock')) {
+        const current = Number(e.target.dataset.inStock);
+        await api(`/api/admin/products/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify({ in_stock: current ? 0 : 1 })
+        });
+        loadProducts();
+    }
+});
+
+(async function init() {
+    const res = await fetch('/api/admin/check');
+    const { authenticated } = await res.json();
+    if (authenticated) {
+        showDashboard();
+    } else {
+        showLogin();
+    }
+})();
+</script>
+</body>
+</html>

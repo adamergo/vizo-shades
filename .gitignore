@@ -1,3 +1,6 @@
 node_modules/
 server/vizo.db
 *.log
+.env
+.env.*
+!.env.example

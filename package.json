@@ -4,10 +4,11 @@
   "description": "Vizo Shades - glasses e-commerce site",
   "main": "server/server.js",
   "scripts": {
-    "start": "node server/server.js",
-    "seed": "node server/seed.js"
+    "start": "node server/server.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
+    "dotenv": "^17.4.2",
     "express": "^4.19.2"
   }
 }
